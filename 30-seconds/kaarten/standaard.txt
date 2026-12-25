@@ -84,6 +84,94 @@ Oprah Winfrey
 Neil Armstrong
 Christoffel Columbus
 Sigmund Freud
+Johannes Vermeer
+Erasmus
+Hugo de Groot
+Piet Hein
+Abel Tasman
+Willem Drees
+Pim Fortuyn
+Annie M.G. Schmidt
+Toon Hermans
+Wim Sonneveld
+Youp van 't Hek
+Hans Teeuwen
+Frans Bauer
+Jan Smit
+Anouk
+Ilse DeLange
+Matthijs van Nieuwkerk
+Eva Jinek
+Humberto Tan
+Chantal Janzen
+Gordon
+Gerard Joling
+Wendy van Dijk
+Arjen Lubach
+Beau van Erven Dorens
+Henny Huisman
+Carry Slee
+Dick Bruna
+Paul Verhoeven
+Carice van Houten
+Rutger Hauer
+Johnny de Mol
+NikkieTutorials
+Enzo Knol
+Marco van Basten
+Ruud Gullit
+Frank Rijkaard
+Dennis Bergkamp
+Wesley Sneijder
+Robin van Persie
+Frenkie de Jong
+Louis van Gaal
+Dafne Schippers
+Femke Bol
+Ireen Wüst
+Pieter van den Hoogenband
+Inge de Bruijn
+Mathieu van der Poel
+Joop Zoetemelk
+Anky van Grunsven
+Raymond van Barneveld
+Michael van Gerwen
+Richard Krajicek
+Ard Schenk
+Guus Hiddink
+Ronald Koeman
+Edwin van der Sar
+Karel de Grote
+Lodewijk XIV
+Hendrik VIII
+Alexander de Grote
+Jeanne d'Arc
+Marco Polo
+Galileo Galilei
+Nikola Tesla
+Thomas Edison
+Stephen Hawking
+Florence Nightingale
+Karl Marx
+Abraham Lincoln
+George Washington
+John F. Kennedy
+Winston Churchill
+Che Guevara
+Dalai Lama
+Paus Franciscus
+Moeder Teresa
+Mark Zuckerberg
+Jeff Bezos
+Coco Chanel
+Audrey Hepburn
+Bob Marley
+John Lennon
+Kurt Cobain
+Amy Winehouse
+Whitney Houston
+Lady Gaga
+Rihanna
 
 # Categorie: Plaatsen
 Amsterdam
@@ -170,6 +258,92 @@ Mexico
 India
 Turkije
 Griekenland
+Haarlem
+Leiden
+Delft
+Gouda
+Alkmaar
+Zwolle
+Arnhem
+Nijmegen
+Den Bosch
+Breda
+Tilburg
+Leeuwarden
+Middelburg
+Almere
+Apeldoorn
+Enschede
+Deventer
+Dordrecht
+Edam
+Marken
+Urk
+Valkenburg
+Drielandenpunt
+De Hoge Veluwe
+Biesbosch
+IJsselmeer
+Noordzee
+Vondelpark
+Kalverstraat
+De Wallen
+Grachtengordel
+Concertgebouw
+Paleis op de Dam
+Paleis Het Loo
+Johan Cruijff ArenA
+De Kuip
+Ahoy
+Markthal
+Kubuswoningen
+Domtoren
+Martinitoren
+Walibi
+Duinrell
+Artis
+Diergaarde Blijdorp
+Burgers' Zoo
+Beekse Bergen
+Van Gogh Museum
+Mauritshuis
+NEMO
+Openluchtmuseum
+Lissabon
+Madrid
+Wenen
+Praag
+Boedapest
+Kopenhagen
+Stockholm
+Dublin
+Edinburgh
+Istanbul
+Athene
+Florence
+Milaan
+Monaco
+Antwerpen
+Brugge
+Gent
+Zwitserland
+Oostenrijk
+Frankrijk
+Duitsland
+België
+Italië
+Spanje
+Portugal
+Engeland
+Schotland
+Ierland
+Zweden
+Finland
+Denemarken
+Polen
+Rusland
+China
+Thailand
 
 # Categorie: Dingen
 Fiets
@@ -251,6 +425,97 @@ Vergiet
 Snijplank
 Deegroller
 Bezem
+Tandpasta
+Scheermes
+Haarborstel
+Nagelknipper
+Pincet
+Wattenstaafje
+Pleister
+Thermometer
+Weegschaal
+Badeend
+Wc-papier
+Ontstopper
+Wasmand
+Strijkplank
+Droogrek
+Wasdroger
+Vaatwasser
+Waterkoker
+Koffiezetapparaat
+Broodrooster
+Airfryer
+Blender
+Koekenpan
+Fluitketel
+Dienblad
+Garde
+Rasp
+Blikopener
+Flesopener
+Notenkraker
+Eierdopje
+Thermoskan
+Broodtrommel
+Vuilniszak
+Kliko
+Stekkerdoos
+Verlengsnoer
+Usb-stick
+Toetsenbord
+Computermuis
+Printer
+Tablet
+Smartwatch
+Drone
+Router
+Platenspeler
+Cassettebandje
+Walkman
+Polaroidcamera
+Typemachine
+Telefooncel
+Woordenboek
+Envelop
+Postzegel
+Ansichtkaart
+Vulpen
+Markeerstift
+Perforator
+Ordner
+Schoenlepel
+Kapstok
+Deurmat
+Deurbel
+Sleutelhanger
+Hangslot
+Kluis
+Fietsslot
+Fietspomp
+Fietsbel
+Fietshelm
+Zwemvest
+Reddingsboei
+Snorkel
+Zwemvliezen
+Windscherm
+Koelbox
+Slaapzak
+Picknickmand
+Thermostaat
+Radiator
+Ventilator
+Airco
+Open haard
+Kroonluchter
+Rolgordijn
+Vloerkleed
+Schommelstoel
+Stapelbed
+Wieg
+Fopspeen
+Luier
 
 # Categorie: Film, tv & muziek
 Titanic
@@ -313,6 +578,115 @@ Videoclip
 Bioscoop
 Soundtrack
 Talentenjacht
+The Godfather
+Pulp Fiction
+Forrest Gump
+Back to the Future
+E.T.
+Jaws
+Ghostbusters
+Top Gun
+Rocky
+Terminator
+Die Hard
+Mission: Impossible
+Fast & Furious
+Transformers
+Avatar
+Inception
+Gladiator
+Aladdin
+Beauty and the Beast
+The Little Mermaid
+Mulan
+Coco
+Up
+Monsters, Inc.
+Cars
+Ratatouille
+Minions
+Kung Fu Panda
+Ice Age
+Avengers
+Iron Man
+Barbie
+Oppenheimer
+The Hunger Games
+Twilight
+Dirty Dancing
+Pretty Woman
+Love Actually
+Notting Hill
+Mary Poppins
+The Sound of Music
+De tovenaar van Oz
+King Kong
+Godzilla
+The Shining
+Scream
+Jumanji
+Men in Black
+Joker
+Turks fruit
+Soldaat van Oranje
+Zwartboek
+Alles is liefde
+New Kids
+Kruimeltje
+Breaking Bad
+The Office
+The Crown
+La Casa de Papel
+Peaky Blinders
+The Walking Dead
+Prison Break
+Grey's Anatomy
+The Big Bang Theory
+Baywatch
+Knight Rider
+Sherlock
+Family Guy
+South Park
+Flikken Maastricht
+Baantjer
+Toen was geluk heel gewoon
+Oppassen!!!
+De Wereld Draait Door
+RTL Boulevard
+NOS Journaal
+Studio Sport
+Lingo
+Rad van Fortuin
+De Slimste Mens
+The Voice
+Idols
+Big Brother
+Temptation Island
+Ik Vertrek
+Kassa
+Opsporing Verzocht
+Kinderen voor Kinderen
+De Fabeltjeskrant
+Pipo de Clown
+Swiebertje
+Bassie en Adriaan
+Thriller
+Imagine
+Dancing Queen
+ABBA
+Queen
+The Rolling Stones
+U2
+Coldplay
+Metallica
+AC/DC
+Nirvana
+Pink Floyd
+Golden Earring
+Normaal
+BLØF
+Doe Maar
+Within Temptation
 
 # Categorie: Sport & spel
 Voetbal
@@ -376,6 +750,114 @@ PlayStation
 Escaperoom
 Sudoku
 Kruiswoordpuzzel
+Rugby
+American football
+Cricket
+IJshockey
+Waterpolo
+Schoonspringen
+Roeien
+Zeilen
+Triatlon
+Hordelopen
+Verspringen
+Hoogspringen
+Polsstokhoogspringen
+Speerwerpen
+Kogelstoten
+Discuswerpen
+Estafette
+Gewichtheffen
+Worstelen
+Karate
+Taekwondo
+Kickboksen
+Schermen
+Boogschieten
+Kunstschaatsen
+Shorttrack
+Langlaufen
+Schansspringen
+Bobsleeën
+Curling
+Mountainbiken
+BMX
+Squash
+Padel
+Jeu de boules
+Minigolf
+Tafelvoetbal
+Airhockey
+Snooker
+Motorcross
+Paardenrennen
+Dressuur
+Yoga
+Fitness
+Spinning
+Zumba
+Sumoworstelen
+Atletiek
+Paralympische Spelen
+Wimbledon
+Super Bowl
+NBA
+Roland Garros
+Amstel Gold Race
+Giro d'Italia
+Dam tot Damloop
+Nijmeegse Vierdaagse
+Eredivisie
+EK voetbal
+Hattrick
+Corner
+Vrije trap
+Doelpunt
+Eigen doelpunt
+Keeper
+VAR
+Kopbal
+Omhaal
+Schwalbe
+Panna
+Stadion
+Supporter
+Startschot
+Podium
+Wereldrecord
+Doping
+Fotofinish
+Bokshandschoen
+Knock-out
+Matchpoint
+Hole-in-one
+Strike
+Bullseye
+Schaakmat
+Risk
+Catan
+Cluedo
+Stratego
+Trivial Pursuit
+Pictionary
+30 Seconds
+Jenga
+Uno
+Yahtzee
+Domino
+Klaverjassen
+Poker
+Blackjack
+Pesten
+Hartenjagen
+Patience
+Roulette
+Bingo
+Staatsloterij
+Ganzenbord
+Weerwolven van Wakkerdam
+Vier op een rij
+Zeeslag
 
 # Categorie: Eten & drinken
 Stroopwafel
@@ -438,6 +920,115 @@ Smoothie
 Karnemelk
 Gourmetten
 Kaasfondue
+Zuurkool
+Boerenkool
+Andijviestamppot
+Draadjesvlees
+Slavink
+Gehaktbal
+Hachee
+Kapucijners
+Huzarensalade
+Paling
+Mosselen
+Garnalen
+Lekkerbekje
+Kipcorn
+Bamischijf
+Patatje oorlog
+Vlammetjes
+Worstenbroodje
+Saucijzenbroodje
+Krentenbol
+Beschuit met muisjes
+Vla
+Vlaflip
+Rijstepap
+Kruidnoten
+Taai-taai
+Banketstaaf
+Boterkoek
+Gevulde koek
+Zeeuwse bolus
+Limburgse vlaai
+Spekkoek
+Appelflap
+Appelbeignet
+Moorkop
+Slagroomtaart
+Cheesecake
+Tiramisu
+Brownie
+Donut
+Muffin
+Macaron
+Crêpe
+Wentelteefje
+Broodje kroket
+Croque monsieur
+Wrap
+Burrito
+Nachos
+Guacamole
+Hummus
+Falafel
+Kebab
+Gyros
+Tzatziki
+Paella
+Tapas
+Risotto
+Ravioli
+Carbonara
+Pesto
+Quiche
+Stokbrood
+Bagel
+Pretzel
+Bratwurst
+Fish and chips
+Biefstuk
+Spareribs
+Chili con carne
+Pad thai
+Dim sum
+Pekingeend
+Babi pangang
+Foe yong hai
+Kroepoek
+Rendang
+Sambal
+Pindasaus
+Bami goreng
+Roti
+Ramen
+Curry
+Raclette
+Avocado
+Asperges
+Spruitjes
+Witlof
+Champignons
+Knoflook
+Courgette
+Olijven
+Ananas
+Kokosnoot
+Espresso
+Cappuccino
+Latte macchiato
+IJskoffie
+Verse muntthee
+Fristi
+Ranja
+Tonic
+Gin-tonic
+Mojito
+Sangria
+Cocktail
+Prosecco
+Whisky
+Wodka
 
 # Categorie: Diversen
 Sinterklaas
@@ -500,3 +1091,112 @@ Babyshower
 Vrijgezellenfeest
 Studentenhuis
 Fietsenmaker
+Diploma-uitreiking
+Eindexamen
+Rijexamen
+Werkweek
+Verhuizing
+Housewarming
+Verbouwing
+Hypotheek
+Bouwvak
+Zomervakantie
+Wintersport
+Après-ski
+Stedentrip
+Cruise
+Backpacken
+Jetlag
+Douane
+Handbagage
+Instapkaart
+Hotel
+Airbnb
+Roomservice
+Ontbijtbuffet
+Sauna
+Massage
+Tatoeage
+Piercing
+Botox
+Dieet
+Kater
+Midlifecrisis
+Puberteit
+Eerste afspraakje
+Datingapp
+Huwelijksaanzoek
+Trouwring
+Gouden bruiloft
+Echtscheiding
+Zwangerschap
+Kraamvisite
+Tweeling
+Oppas
+Schoonmoeder
+Burenruzie
+Bucketlist
+Begrafenis
+Testament
+Erfenis
+Verkiezingen
+Stemhokje
+Tweede Kamer
+Troonrede
+Prinsjesdag
+Gouden Koets
+Belastingaangifte
+Inflatie
+Beurs
+Spaarrekening
+Postcodeloterij
+Jackpot
+Fooi
+Pinpas
+Tikkie
+Webshop
+Pakketbezorger
+Black Friday
+Uitverkoop
+Kassabon
+Statiegeld
+Afvalscheiding
+Plastic soep
+Kerncentrale
+Warmtepomp
+Stroomstoring
+Vegetariër
+Veganist
+Meditatie
+Burn-out
+Vergadering
+Videobellen
+Koffieautomaat
+Ochtendspits
+Ov-chipkaart
+Carpoolen
+Flitspaal
+Parkeerboete
+Rotonde
+Tankstation
+Laadpaal
+Wegenwacht
+APK
+Autowasstraat
+Fietsenstalling
+Scootmobiel
+Zwaartekracht
+Evolutie
+DNA
+Zwart gat
+Oerknal
+Melkweg
+Satelliet
+Ruimtestation
+Maanlanding
+Ufo
+Meteoriet
+Horoscoop
+Vollemaan
+Eb en vloed
+Zomertijd

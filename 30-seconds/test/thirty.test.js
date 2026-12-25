@@ -50,8 +50,8 @@ test('Kaartenbestand: categorieën, commentaar en dubbele begrippen', () => {
 
 test('Meegeleverde stapels: standaard en kinderen zijn groot genoeg en uniek', () => {
   const decks = loadDecks();
-  assert.ok(decks.standaard.length >= 400, `standaard heeft ${decks.standaard.length} begrippen`);
-  assert.ok(decks.kinderen.length >= 200, `kinderen heeft ${decks.kinderen.length} begrippen`);
+  assert.ok(decks.standaard.length >= 1185, `standaard heeft ${decks.standaard.length} begrippen`);
+  assert.ok(decks.kinderen.length >= 596, `kinderen heeft ${decks.kinderen.length} begrippen`);
   for (const id of Object.keys(decks)) {
     const keys = decks[id].map((t) => t.text.toLowerCase());
     assert.equal(new Set(keys).size, keys.length, `dubbele begrippen in ${id}`);
@@ -164,6 +164,17 @@ test('Alleen kinderkaarten trekt uitsluitend uit de kinderstapel en herhaalt gee
     engine.finishTurn({ accessCode: code, token: tok, turnNumber: turn.number, now: n * 100_000 + 1 });
     engine.confirmTurn({ accessCode: code, token: tok, turnNumber: turn.number });
   }
+});
+
+test('Aantal per kaartkeuze telt een woord uit beide stapels maar één keer', () => {
+  const term = (text, deck) => ({ text, category: 'A', deck });
+  const engine = new ThirtySecondsEngine({
+    decks: {
+      standaard: [term('Pizza', 'standaard'), term('Fiets', 'standaard')],
+      kinderen: [term('pizza', 'kinderen'), term('Bal', 'kinderen')]
+    }
+  });
+  assert.deepEqual(engine.getModeSizes(), { standaard: 2, mix: 3, kinderen: 2 });
 });
 
 test('Uitlegger die vertrekt voor de start wordt vervangen door een teamgenoot', () => {

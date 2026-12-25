@@ -53,6 +53,23 @@ Eekhoorn
 Vos
 Muis
 Dinosaurus
+Pauw
+Flamingo
+Struisvogel
+Nijlpaard
+Neushoorn
+Kameel
+Lama
+Wasbeer
+Stinkdier
+Luiaard
+Gorilla
+Wolf
+Hert
+Mol
+Vleermuis
+Kwal
+Zeester
 
 # Categorie: Eten & snoep
 Appel
@@ -89,6 +106,39 @@ Suikerspin
 Kauwgom
 Frikandel
 Poffertjes
+Mandarijn
+Kiwi
+Ananas
+Mango
+Kers
+Framboos
+Bosbes
+Citroen
+Meloen
+Paprika
+Broccoli
+Bloemkool
+Doperwten
+Maïs
+Aardappel
+Rijst
+Macaroni
+Soep
+Kaas
+Fishsticks
+Hamburger
+Hotdog
+Tosti
+Yoghurt
+Vla
+Pudding
+Muisjes
+Stroopwafel
+Ontbijtkoek
+Wafel
+Donut
+Croissant
+Krentenbol
 
 # Categorie: Speelgoed & spelen
 Bal
@@ -125,6 +175,38 @@ Memory
 Ganzenbord
 Kleurplaat
 Hut bouwen
+Treinbaan
+Racebaan
+Speelgoedauto
+Jojo
+Tol
+Hoepel
+Rolschaatsen
+Skeelers
+Driewieler
+Loopfiets
+Slee
+Sneeuwballengevecht
+Kussengevecht
+Uno
+Mens-erger-je-niet
+Kwartetten
+Domino
+Dammen
+Stratego
+Twister
+Duplo
+Playmobil
+Klei
+Vingerverf
+Stickers
+Strijkkralen
+Kralen rijgen
+Pop-it
+Spelcomputer
+Nintendo Switch
+Minecraft
+Zwembandjes
 
 # Categorie: Figuren uit boeken, tv & films
 Nijntje
@@ -172,6 +254,27 @@ Barbie
 SpongeBob
 Sinterklaas
 Kerstman
+Dora
+Vaiana
+Ariël
+Belle
+Aladdin
+Kapitein Haak
+Tinkerbell
+Stitch
+Dombo
+Bambi
+Lightning McQueen
+Woody
+Gruffalo
+Rupsje Nooitgenoeg
+Kikker en zijn vriendjes
+Garfield
+Snoopy
+Tom en Jerry
+Scooby-Doo
+Kuifje
+Asterix en Obelix
 
 # Categorie: Thuis & school
 Bed
@@ -212,6 +315,34 @@ Pauze
 Klok
 Televisie
 Koelkast
+Keuken
+Slaapkamer
+Woonkamer
+Zolder
+Kelder
+Tuin
+Balkon
+Gordijn
+Kledingkast
+Spiegel
+Wasmachine
+Stofzuiger
+Bezem
+Vaatwasser
+Oven
+Pan
+Bord
+Beker
+Vork
+Lepel
+Tandpasta
+Kam
+Sokken
+Schoenen
+Slippers
+Badjas
+Klaslokaal
+Schoolplein
 
 # Categorie: Buiten & natuur
 Zon
@@ -241,6 +372,45 @@ Vulkaan
 Herfstbladeren
 Modderplas
 Vogelnest
+Hagel
+Mist
+Storm
+IJspegel
+Sneeuwvlok
+Zonsondergang
+Onweer
+Weiland
+Sloot
+Meer
+Waterval
+Woestijn
+Oerwoud
+Grot
+Duinen
+Golven
+Kastanje
+Eikel
+Dennenappel
+Zonnebloem
+Roos
+Madeliefje
+Paardenbloem
+Klavertje vier
+Brandnetel
+Cactus
+Palmboom
+Boomstam
+Kiezelsteen
+Vijver
+Moestuin
+Kampvuur
+Picknick
+Lente
+Zomer
+Herfst
+Winter
+Planeet
+Vallende ster
 
 # Categorie: Voertuigen & beroepen
 Auto
@@ -273,6 +443,42 @@ Postbode
 Astronaut
 Dierenarts
 Buschauffeur
+Vrachtwagen
+Taxi
+Tram
+Metro
+Bakfiets
+Scooter
+Caravan
+Camper
+Zeilboot
+Kano
+Roeiboot
+Veerboot
+Cruiseschip
+Speedboot
+Zeppelin
+IJscokar
+Cementwagen
+Bulldozer
+Takelwagen
+Monstertruck
+Raceauto
+Koets
+Stoomtrein
+Verpleegkundige
+Schilder
+Timmerman
+Loodgieter
+Visser
+Slager
+Bouwvakker
+Tuinman
+Vuilnisman
+Kunstenaar
+Zanger
+Clown
+Goochelaar
 
 # Categorie: Sprookjes & fantasie
 Piraat
@@ -295,6 +501,52 @@ Toverstaf
 Vliegend tapijt
 Monster
 Superheld
+Hans en Grietje
+De Wolf en de Zeven Geitjes
+Klein Duimpje
+De Gelaarsde Kat
+Repelsteeltje
+Het Lelijke Eendje
+De Kikkerkoning
+Goudlokje
+De Drie Biggetjes
+De Prinses op de Erwt
+Ali Baba en de veertig rovers
+De Rattenvanger van Hamelen
+Het Meisje met de Zwavelstokjes
+De Nieuwe Kleren van de Keizer
+Vrouw Holle
+Peter Pan
+Vampier
+Weerwolf
+Zombie
+Mummie
+Trol
+Elf
+Dwerg
+Feniks
+Pegasus
+Yeti
+Monster van Loch Ness
+Alien
+Ufo
+Skelet
+Toverdrank
+Toverspreuk
+Glazen bol
+Heksenbezem
+Toverhoed
+Kroon
+Troon
+Zwaard
+Harnas
+Ophaalbrug
+Kerker
+Prins
+Koningin
+Glazen muiltje
+Gouden ei
+Toverlamp
 
 # Categorie: Feest
 Verjaardag
@@ -315,3 +567,51 @@ Pompoen
 Verkleedfeest
 Kinderfeestje
 Pakjesavond
+Uitnodiging
+Confetti
+Serpentine
+Toeter
+Piñata
+Disco
+Stoelendans
+Zaklopen
+Koekhappen
+Lampion
+Sint-Maarten
+Pieten
+Sinterklaasjournaal
+Stoomboot
+Mijter
+Surprise
+Sinterklaasgedicht
+Chocoladeletter
+Pepernoten
+Kerstbal
+Piek
+Kerstlichtjes
+Kerststal
+Kerstdiner
+Kerstmuts
+Kerstkaart
+Rendier
+Adventskalender
+Oliebol
+Aftellen
+Sterretje
+Kinderchampagne
+Paasontbijt
+Eieren zoeken
+Eieren verven
+Paasmandje
+Vrijmarkt
+Oranje
+Snoep ophalen
+Heksenhoed
+Bruiloft
+Bruidstaart
+Zwemdiploma
+Kermis
+Botsauto's
+Reuzenrad
+Draaimolen
+Spookhuis

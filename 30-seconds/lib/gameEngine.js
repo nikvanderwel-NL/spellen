@@ -155,6 +155,13 @@ class ThirtySecondsEngine {
     return sizes;
   }
 
+  /** Aantal unieke begrippen per kaartkeuze (dubbele woorden tussen stapels tellen één keer). */
+  getModeSizes() {
+    const sizes = {};
+    for (const mode of Object.keys(DECK_MODES)) sizes[mode] = this._buildPool(mode).length;
+    return sizes;
+  }
+
   _generateAccessCode() {
     for (let i = 0; i < 1000; i++) {
       const code = String(crypto.randomInt(10000, 100000));
@@ -462,8 +469,8 @@ class ThirtySecondsEngine {
     return false;
   }
 
-  _drawCard(room) {
-    const deckIds = DECK_MODES[room.settings.deckMode] || DECK_MODES.standaard;
+  _buildPool(deckMode) {
+    const deckIds = DECK_MODES[deckMode] || DECK_MODES.standaard;
     const pool = [];
     const seen = new Set();
     for (const id of deckIds) {
@@ -474,6 +481,11 @@ class ThirtySecondsEngine {
         pool.push(term);
       }
     }
+    return pool;
+  }
+
+  _drawCard(room) {
+    const pool = this._buildPool(room.settings.deckMode);
     let used = new Set(room.usedTerms || []);
     let available = pool.filter((t) => !used.has(t.text.toLowerCase()));
     if (available.length < TERMS_PER_CARD) {

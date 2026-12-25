@@ -743,6 +743,10 @@
 
     const cfg = await api('/api/config');
     if (cfg.ok) state.config = Object.assign(state.config, cfg.data);
+    for (const node of document.querySelectorAll('.deck-count')) {
+      const count = state.config.modeSizes && state.config.modeSizes[node.dataset.mode];
+      if (count) node.textContent = `${count} woorden`;
+    }
 
     const match = window.location.pathname.match(/^\/30-seconds\/(\d{5})\/?$/);
     if (match) {

@@ -211,6 +211,7 @@ function createThirtySecondsApp(options = {}) {
           lanOrigin: lanIp ? `http://${lanIp}:${getPort()}` : null,
           decks: Object.values(DECKS).map((d) => ({ id: d.id, label: d.label })),
           deckSizes: engine.getDeckSizes(),
+          modeSizes: engine.getModeSizes(),
           targetScores: TARGET_SCORES,
           turnSeconds: TURN_SECONDS,
           maxTeams: TEAM_PRESETS.length
