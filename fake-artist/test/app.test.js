@@ -382,7 +382,7 @@ test('Feedbackbeheer met wachtwoord: inloggen, toegang en afremmen van raden', a
     dataDir: tmpDir,
     disconnectGraceMs: 50,
     adminKey: '',
-    feedbackPassword: 'test-wachtwoord',
+    feedbackPassword: 'test-wachtwoord\r\n',
     allowLocalAdmin: false,
     rateLimits: { failedAdmin: { limit: 3, windowMs: 60000 } }
   });

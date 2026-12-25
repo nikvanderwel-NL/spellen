@@ -37,10 +37,12 @@ function createAppServer(options = {}) {
   const publicDir = path.join(rootDir, 'public');
   const dataDir = options.dataDir || process.env.DATA_DIR || path.join(rootDir, 'data');
 
-  const adminKey = options.adminKey !== undefined ? options.adminKey : process.env.ADMIN_KEY || '';
+  // trim: een geheim dat via een pipe is aangemaakt, eindigt vaak op een regeleinde
+  const adminKey = String((options.adminKey !== undefined ? options.adminKey : process.env.ADMIN_KEY) || '').trim();
   // Kort wachtwoord om feedback vanuit de browser te beheren (naast de lange ADMIN_KEY)
-  const feedbackPassword =
-    options.feedbackPassword !== undefined ? options.feedbackPassword : process.env.FEEDBACK_PASSWORD || '';
+  const feedbackPassword = String(
+    (options.feedbackPassword !== undefined ? options.feedbackPassword : process.env.FEEDBACK_PASSWORD) || ''
+  ).trim();
   // Lokale toegang zonder sleutel alleen op je eigen pc, nooit in de cloud
   const allowLocalAdmin =
     options.allowLocalAdmin !== undefined
