@@ -45,7 +45,9 @@
     pendingReclaim: null,
     timerHandle: null,
     lastBeepSecond: null,
-    endedTurnSignalled: null,
+    seenRunningTurn: null,
+    timeUp: null,
+    diceHandle: null,
     wakeLock: null,
     audioCtx: null,
     busy: false
@@ -287,6 +289,7 @@
     disconnectRealtime();
     state.room = null;
     stopTimerLoop();
+    hideTimeUp();
     releaseWakeLock();
     setBadge('hidden');
     setUrl(null);
@@ -301,6 +304,10 @@
     state.room = room;
     state.clockOffset = (room.serverNow || Date.now()) - Date.now();
     setUrl(room.accessCode);
+    updateTimeUpDice(room);
+    if (room.state === 'lobby' || (room.turn && room.turn.phase === 'running' && !isTimeUpFor(room, room.turn))) {
+      hideTimeUp();
+    }
     if (room.state === 'lobby') {
       showView('lobby');
       renderLobby(room);
@@ -477,6 +484,7 @@
 
   function renderGame(room) {
     const me = room.me || {};
+    $('game-access-code').textContent = room.accessCode;
     renderScoreboard(room);
     show('btn-end-game', me.isHost && room.state === 'playing');
 
@@ -547,9 +555,11 @@
     const review = turn.phase === 'review';
     const canEdit = (turn.phase === 'running' && isExplainer) || (review && (isExplainer || me.isHost));
 
-    show('dice-info', turn.dice !== null && turn.dice !== undefined);
-    if (turn.dice !== null && turn.dice !== undefined) {
-      $('dice-info').textContent = `🎲 Dobbelsteen: ${turn.dice}${turn.dice ? ` (er gaat ${turn.dice} af)` : ' (niets eraf)'}`;
+    show('dice-info', room.settings.dice);
+    if (room.settings.dice) {
+      $('dice-info').textContent = !review
+        ? '🎲 De dobbelsteen rolt na afloop'
+        : `🎲 Dobbelsteen: ${turn.dice}${turn.dice ? ` (er gaat ${turn.dice} af)` : ' (niets eraf)'}`;
     }
 
     const list = $('term-list');
@@ -596,10 +606,7 @@
     else {
       stopTimerLoop();
       paintTimer(0, room.settings.turnSeconds);
-      if (state.endedTurnSignalled !== turn.number) {
-        state.endedTurnSignalled = turn.number;
-        signalTimeUp();
-      }
+      announceTimeUp(room, turn);
     }
   }
 
@@ -627,6 +634,8 @@
       }
       const ms = remainingMs();
       paintTimer(ms, room.settings.turnSeconds);
+      if (ms > 0) state.seenRunningTurn = turnKey(room, room.turn);
+      else announceTimeUp(room, room.turn);
       const secs = Math.ceil(ms / 1000);
       if (secs <= 3 && secs > 0 && state.lastBeepSecond !== secs) {
         state.lastBeepSecond = secs;
@@ -668,12 +677,85 @@
     } catch (_) {}
   }
 
-  function signalTimeUp() {
-    const turn = state.room && state.room.turn;
-    // Alleen afspelen als we de beurt live hebben zien lopen (niet bij opnieuw openen van de pagina)
-    if (!turn || Date.now() + state.clockOffset - turn.endsAt > 5000) return;
+  // ---------- tijd om & dobbelsteen ----------
+  function turnKey(room, turn) {
+    return `${room.accessCode}:${turn.number}`;
+  }
+
+  function isTimeUpFor(room, turn) {
+    return Boolean(state.timeUp && state.timeUp.key === turnKey(room, turn));
+  }
+
+  function announceTimeUp(room, turn) {
+    if (isTimeUpFor(room, turn)) return;
+    const key = turnKey(room, turn);
+    // Niet alsnog tonen als je de pagina pas lang na de beurt opent
+    if (state.seenRunningTurn !== key && Date.now() + state.clockOffset - turn.endsAt > 5000) return;
+    hideTimeUp();
+    state.timeUp = { key, code: room.accessCode, number: turn.number, dice: null, face: 0, openedAt: Date.now() };
+
+    const me = room.me || {};
+    const team = teamById(room, turn.teamId);
+    const stoppedEarly = turn.phase === 'review' && turn.endsAt - turn.startedAt < room.settings.turnSeconds * 1000;
+    $('timeup-title').textContent = stoppedEarly ? 'Beurt gestopt!' : 'Tijd is om!';
+    $('timeup-text').textContent =
+      me.id === turn.explainerId
+        ? 'Stop met uitleggen!'
+        : me.teamId === turn.teamId
+          ? 'Stop met raden!'
+          : `${team ? team.name : 'Het andere team'} mag niet meer raden.`;
+    show('timeup-dice', room.settings.dice);
+    $('btn-timeup-ok').disabled = room.settings.dice;
+    show('modal-timeup', true);
     beep(440, 0.6);
     if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
+
+    if (room.settings.dice) {
+      $('timeup-die').className = 'die is-rolling';
+      $('timeup-dice-result').textContent = 'De dobbelsteen rolt…';
+      updateTimeUpDice(room);
+      rollDie();
+    } else {
+      $('btn-timeup-ok').focus();
+    }
+  }
+
+  function updateTimeUpDice(room) {
+    const t = state.timeUp;
+    if (!t || t.dice !== null || t.code !== room.accessCode) return;
+    if (room.turn && room.turn.number === t.number && room.turn.phase === 'review') t.dice = room.turn.dice;
+    else if (room.lastTurn && room.lastTurn.number === t.number) t.dice = room.lastTurn.dice;
+  }
+
+  function rollDie() {
+    const t = state.timeUp;
+    const elapsed = Date.now() - t.openedAt;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (t.dice !== null && elapsed >= (calm ? 0 : 2000)) return landDie(t.dice);
+    // Zonder verbinding blijft de uitslag uit; de knop mag dan niet op slot blijven
+    if (elapsed > 5000) $('btn-timeup-ok').disabled = false;
+    t.face = (t.face + 1) % 3;
+    $('timeup-die').textContent = t.face ? `−${t.face}` : '0';
+    beep(300 + t.face * 90, 0.03);
+    state.diceHandle = setTimeout(rollDie, 80 + Math.min(elapsed, 2000) / 10);
+  }
+
+  function landDie(dice) {
+    const die = $('timeup-die');
+    die.textContent = dice ? `−${dice}` : '0';
+    die.className = `die is-landed ${dice ? 'is-bad' : 'is-good'}`;
+    $('timeup-dice-result').textContent = dice
+      ? `Er ${dice === 1 ? 'gaat 1 punt' : `gaan ${dice} punten`} af.`
+      : 'Geluk! Er gaat niets af.';
+    $('btn-timeup-ok').disabled = false;
+    $('btn-timeup-ok').focus();
+    beep(dice ? 220 : 880, 0.35);
+    if (navigator.vibrate) navigator.vibrate(120);
+  }
+
+  function hideTimeUp() {
+    clearTimeout(state.diceHandle);
+    show('modal-timeup', false);
   }
 
   async function requestWakeLock() {
@@ -877,7 +959,7 @@
     })
   );
 
-  $('btn-copy-link').addEventListener('click', async () => {
+  async function shareRoom() {
     if (!state.room) return;
     const link = shareUrl(state.room.accessCode);
     try {
@@ -890,7 +972,10 @@
     } catch (_) {
       showToast(link, 6000);
     }
-  });
+  }
+  $('btn-copy-link').addEventListener('click', shareRoom);
+  $('btn-game-code').addEventListener('click', shareRoom);
+  $('btn-timeup-ok').addEventListener('click', hideTimeUp);
 
   $('btn-toggle-qr').addEventListener('click', async () => {
     const panel = $('qr-panel');

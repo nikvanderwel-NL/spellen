@@ -189,7 +189,7 @@
               <input type="checkbox" id="set-dice">
               <div>
                 <strong>Dobbelsteen gebruiken</strong>
-                <p>Per beurt gaat er 0, 1 of 2 af van het aantal geraden begrippen (zoals in het bordspel).</p>
+                <p>Na elke beurt rolt de dobbelsteen: er gaat 0, 1 of 2 af van het aantal geraden begrippen.</p>
               </div>
             </label>
             <label class="variant-item">
@@ -215,6 +215,9 @@
 
       <!-- 5. SPEL -->
       <section id="view-game" class="view hidden">
+        <button type="button" id="btn-game-code" class="game-code" title="Tik om de link te delen">
+          Kamercode <strong id="game-access-code">-----</strong>
+        </button>
         <div id="scoreboard" class="scoreboard"></div>
 
         <!-- Klaar voor de beurt -->
@@ -268,6 +271,20 @@
     </main>
   </div>
 
+  <!-- MODAL: TIJD IS OM -->
+  <div id="modal-timeup" class="modal-backdrop timeup-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="timeup-title" aria-describedby="timeup-text">
+    <div class="modal-card timeup-card">
+      <div class="timeup-icon" aria-hidden="true">⏰</div>
+      <h2 id="timeup-title">Tijd is om!</h2>
+      <p id="timeup-text"></p>
+      <div id="timeup-dice" class="hidden">
+        <div id="timeup-die" class="die" aria-hidden="true">?</div>
+        <p id="timeup-dice-result" class="dice-result" aria-live="polite"></p>
+      </div>
+      <button type="button" id="btn-timeup-ok" class="btn-primary btn-lg">OK</button>
+    </div>
+  </div>
+
   <!-- MODAL: SPELREGELS -->
   <div id="modal-rules" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
     <div class="modal-card">
@@ -281,7 +298,7 @@
           <li><strong>Beurt:</strong> de teams zijn om de beurt. Binnen een team wisselt de uitlegger elke beurt.</li>
           <li><strong>Uitleggen:</strong> de uitlegger tikt op <em>Start</em> en ziet 5 begrippen. Leg ze uit zonder het woord (of een deel ervan) te zeggen, zonder vertalingen en zonder het te spellen. Je team roept wat het denkt.</li>
           <li><strong>Afvinken:</strong> tik een begrip aan zodra je team het raadt. Na 30 seconden stopt de tijd voor iedereen tegelijk.</li>
-          <li><strong>Punten:</strong> elk geraden begrip is 1 punt. Met de dobbelsteen aan gaat er 0, 1 of 2 punten af. De uitlegger bevestigt de punten.</li>
+          <li><strong>Punten:</strong> elk geraden begrip is 1 punt. Met de dobbelsteen aan rolt die na afloop en gaat er 0, 1 of 2 punten af. De uitlegger bevestigt de punten.</li>
           <li><strong>Winnen:</strong> het eerste team dat de doelscore haalt, wint.</li>
         </ol>
         <p class="muted">Tegenstanders kunnen (als dat aanstaat) meekijken en controleren of de uitlegger geen woorden van de kaart gebruikt.</p>

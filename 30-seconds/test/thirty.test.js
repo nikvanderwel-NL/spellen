@@ -111,6 +111,8 @@ test('Timer, afvinken, dobbelsteen en punten; daarna is het volgende team aan de
   engine.startTurn({ accessCode: code, token: explainerToken, turnNumber: first.number, now: t0 });
   assert.equal(room.turn.endsAt, t0 + 30_000);
   assert.ok([0, 1, 2].includes(room.turn.dice));
+  const shownDice = () => engine.serializeRoomForPlayer(room, tokenOf(room, room.turn.explainerId)).turn.dice;
+  assert.equal(shownDice(), null, 'dobbelsteen blijft geheim tijdens de beurt');
 
   for (const i of [0, 1, 3]) engine.toggleTerm({ accessCode: code, token: explainerToken, turnNumber: first.number, index: i });
   assert.ok(engine.confirmTurn({ accessCode: code, token: explainerToken, turnNumber: first.number }).error, 'pas bevestigen na de tijd');
@@ -118,6 +120,7 @@ test('Timer, afvinken, dobbelsteen en punten; daarna is het volgende team aan de
   assert.equal(engine.expireTurnIfDue(code, t0 + 30_000), true);
 
   const dice = room.turn.dice;
+  assert.equal(shownDice(), dice, 'dobbelsteen wordt na afloop onthuld');
   const result = engine.confirmTurn({ accessCode: code, token: explainerToken, turnNumber: first.number });
   assert.equal(result.points, Math.max(0, 3 - dice));
   assert.equal(room.teams.find((t) => t.id === first.teamId).score, 3 - dice);

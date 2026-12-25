@@ -8,8 +8,9 @@ Nederlandstalige webversie van het partyspel **30 Seconds**: leg in 30 seconden 
 - **Kaarten kiezen bij het aanmaken:** *Standaardkaarten*, *Standaard + kinderkaarten* of *Alleen kinderkaarten*. De host kan dit in de wachtkamer nog aanpassen.
 - **Teams:** 2 tot 4 teams. Nieuwe spelers komen automatisch in het kleinste team; tik op een team om te wisselen of laat de host husselen. Per team is minstens één telefoon nodig. Wie geen telefoon heeft, raadt gewoon mee.
 - **Beurt:** de teams zijn om de beurt en binnen een team wisselt de uitlegger. Alleen de uitlegger ziet de kaart en tikt geraden begrippen aan. Tegenstanders kijken (instelbaar) live mee om te controleren.
-- **Timer:** de server bepaalt wanneer de tijd om is, zodat alle telefoons tegelijk stoppen (met piepjes en trillen).
-- **Punten:** 1 punt per geraden begrip, met optioneel de dobbelsteen (0, 1 of 2 eraf). De uitlegger (of host) bevestigt. Het eerste team op de doelscore (15–50) wint.
+- **Timer:** de server bepaalt wanneer de tijd om is, zodat alle telefoons tegelijk stoppen (met piepjes, trillen en een pop-up).
+- **Kamercode:** blijft tijdens het spel bovenaan staan (tik erop om de link te delen), zodat iemand die eruit is gegaan weer kan meedoen.
+- **Punten:** 1 punt per geraden begrip, met optioneel de dobbelsteen (0, 1 of 2 eraf). Die rolt geanimeerd na afloop; tot dan is de uitkomst geheim. De uitlegger (of host) bevestigt. Het eerste team op de doelscore (15–50) wint.
 - **Instellingen:** aantal teams, doelscore, tijd per beurt (30/45/60 s), kaarten, dobbelsteen en meekijken.
 
 ## Kaarten aanpassen

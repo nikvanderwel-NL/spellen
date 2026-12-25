@@ -331,6 +331,129 @@ body.thirty {
   margin-bottom: 8px;
 }
 
+/* Kamercode tijdens het spel */
+.thirty .game-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-height: 0;
+  margin: 0 auto 10px;
+  padding: 4px 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.game-code strong {
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--pink);
+}
+
+/* Tijd is om */
+.thirty .timeup-backdrop {
+  z-index: 2000;
+  background: rgba(15, 18, 28, 0.94);
+}
+
+.thirty .timeup-card {
+  max-width: 360px;
+  padding: 22px 20px;
+  border: 5px solid var(--red);
+  text-align: center;
+}
+
+.timeup-icon {
+  font-size: 3.6rem;
+  line-height: 1;
+  animation: alarm-shake 0.5s ease-in-out 3;
+}
+
+.thirty .timeup-card h2 {
+  margin: 8px 0 4px;
+  font-size: 2.1rem;
+  color: var(--red);
+}
+
+#timeup-text {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.die {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 18px auto 10px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15);
+  font-size: 2.6rem;
+  font-weight: 900;
+}
+
+.die.is-rolling {
+  animation: die-tumble 0.5s linear infinite;
+}
+
+.die.is-landed {
+  animation: die-land 0.5s ease-out;
+}
+
+.die.is-good {
+  background: #effaf3;
+  border-color: var(--green);
+  color: #166534;
+}
+
+.die.is-bad {
+  background: #fff1f1;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.dice-result {
+  min-height: 1.5em;
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+
+@keyframes alarm-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-18deg); }
+  75% { transform: rotate(18deg); }
+}
+
+@keyframes die-tumble {
+  0% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-16px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+@keyframes die-land {
+  0% { transform: scale(1.4) rotate(-14deg); }
+  60% { transform: scale(0.9) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeup-icon,
+  .die.is-rolling,
+  .die.is-landed {
+    animation: none;
+  }
+}
+
 /* Kaart met begrippen */
 .term-list {
   list-style: none;

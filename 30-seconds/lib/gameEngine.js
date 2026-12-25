@@ -656,7 +656,8 @@ class ThirtySecondsEngine {
         teamId: turn.teamId,
         explainerId: turn.explainerId,
         phase: turn.phase,
-        dice: turn.phase === 'ready' ? null : turn.dice,
+        // Geheim tot de tijd om is, zodat de dobbelsteen pas dan wordt onthuld
+        dice: turn.phase === 'review' ? turn.dice : null,
         startedAt: turn.startedAt,
         endsAt: turn.endsAt,
         card: canSeeCard ? turn.card.map((t) => ({ text: t.text, category: t.category })) : null,
