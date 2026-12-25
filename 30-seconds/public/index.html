@@ -59,6 +59,10 @@
           <button type="button" id="btn-go-create" class="btn-primary btn-lg">Nieuw spel starten</button>
           <button type="button" id="btn-go-join" class="btn-secondary btn-lg">Deelnemen aan kamer</button>
         </div>
+
+        <div class="admin-link-row">
+          <button type="button" id="btn-open-admin" class="btn-link">Feedback beheren</button>
+        </div>
       </section>
 
       <!-- 2. AANMAKEN -->
@@ -313,6 +317,27 @@
         <div class="button-row">
           <button type="submit" id="btn-submit-feedback" class="btn-primary">Versturen</button>
           <button type="button" id="btn-cancel-feedback" class="btn-outline">Sluiten</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FEEDBACK BEHEREN (wachtwoord) -->
+  <div id="modal-admin" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="admin-title">Feedback beheren</h2>
+        <button type="button" id="btn-close-admin" class="btn-close" aria-label="Sluiten">&times;</button>
+      </div>
+      <form id="form-admin" class="modal-body form-stack" autocomplete="off">
+        <div>
+          <label for="admin-password" class="field-label">Wachtwoord</label>
+          <input type="password" id="admin-password" maxlength="200" autocomplete="current-password" required>
+        </div>
+        <div id="admin-error" class="alert-box alert-error hidden"></div>
+        <div class="button-row">
+          <button type="submit" id="btn-submit-admin" class="btn-primary">Openen</button>
+          <button type="button" id="btn-cancel-admin" class="btn-outline">Annuleren</button>
         </div>
       </form>
     </div>

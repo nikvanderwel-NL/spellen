@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
     "test": "node --test fake-artist/test/app.test.js 30-seconds/test/thirty.test.js test/host.test.js"
   },
   "engines": {

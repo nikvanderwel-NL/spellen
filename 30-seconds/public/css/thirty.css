@@ -397,3 +397,15 @@ body.thirty {
   line-height: 1;
   margin-bottom: 6px;
 }
+
+/* Onopvallende link naar feedbackbeheer onderaan het startscherm */
+.thirty .admin-link-row {
+  margin-top: 26px;
+  text-align: center;
+}
+
+.thirty .admin-link-row .btn-link {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}

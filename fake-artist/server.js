@@ -38,6 +38,9 @@ function createAppServer(options = {}) {
   const dataDir = options.dataDir || process.env.DATA_DIR || path.join(rootDir, 'data');
 
   const adminKey = options.adminKey !== undefined ? options.adminKey : process.env.ADMIN_KEY || '';
+  // Kort wachtwoord om feedback vanuit de browser te beheren (naast de lange ADMIN_KEY)
+  const feedbackPassword =
+    options.feedbackPassword !== undefined ? options.feedbackPassword : process.env.FEEDBACK_PASSWORD || '';
   // Lokale toegang zonder sleutel alleen op je eigen pc, nooit in de cloud
   const allowLocalAdmin =
     options.allowLocalAdmin !== undefined
@@ -98,12 +101,20 @@ function createAppServer(options = {}) {
     };
   }
 
-  function isAdminAuthorized(req) {
-    const provided = req.headers['x-admin-key'];
-    if (adminKey && typeof provided === 'string' && provided && safeEqual(provided, adminKey)) {
-      return true;
-    }
+  function isValidAdminSecret(provided) {
+    if (typeof provided !== 'string' || !provided) return false;
+    // Beide vergelijkingen altijd uitvoeren, zodat de responstijd niet verraadt welke klopte
+    const keyOk = Boolean(adminKey) && safeEqual(provided, adminKey);
+    const passwordOk = Boolean(feedbackPassword) && safeEqual(provided, feedbackPassword);
+    return keyOk || passwordOk;
+  }
+
+  function isLocalAdminRequest(req) {
     return allowLocalAdmin && !req.headers['x-forwarded-for'] && isLocalAddress(req.socket && req.socket.remoteAddress);
+  }
+
+  function isAdminAuthorized(req) {
+    return isValidAdminSecret(req.headers['x-admin-key']) || isLocalAdminRequest(req);
   }
 
   const engine = new GameEngine({
@@ -323,6 +334,11 @@ function createAppServer(options = {}) {
     function recordFailedRoomLookup() {
       const cfg = rateLimits.failedRoomLookup;
       if (cfg) limiter.hit(`failedRoomLookup:${clientIp}`, cfg.windowMs);
+    }
+
+    function recordFailedAdmin() {
+      const cfg = rateLimits.failedAdmin;
+      if (cfg) limiter.hit(`failedAdmin:${clientIp}`, cfg.windowMs);
     }
 
     try {
@@ -741,18 +757,36 @@ function createAppServer(options = {}) {
         return;
       }
 
-      // 16. Beheerroutes voor het verwerken van feedback (alleen lokaal of met ADMIN_KEY)
-      if (pathname === '/feedback' || pathname.startsWith('/api/admin/feedback')) {
-        if (!isAdminAuthorized(req, parsedUrl)) {
-          sendJson(res, 403, {
-            error:
-              'Feedbackbeheer is standaard alleen toegankelijk vanaf deze hostcomputer (localhost) of met een geldige ADMIN_KEY.'
-          });
+      // 16. Beheerpagina zelf bevat geen gegevens; de pagina vraagt om het wachtwoord
+      if ((method === 'GET' || method === 'HEAD') && pathname === '/feedback') {
+        serveStaticFile(res, path.join(publicDir, 'feedback.html'));
+        return;
+      }
+
+      // 17. Inloggen op feedbackbeheer met het wachtwoord (raden wordt per IP afgeremd)
+      if (method === 'POST' && pathname === '/api/admin/login') {
+        if (rateLimited('failedAdmin', { count: false })) return;
+        const body = await readJsonBody(req);
+        if (isValidAdminSecret(body && body.password)) {
+          sendJson(res, 200, { status: 'ok' });
           return;
         }
+        recordFailedAdmin();
+        sendJson(res, 401, { error: 'Onjuist wachtwoord.' });
+        return;
+      }
 
-        if (method === 'GET' && pathname === '/feedback') {
-          serveStaticFile(res, path.join(publicDir, 'feedback.html'));
+      // 18. Beheerroutes voor het verwerken van feedback (lokaal, met wachtwoord of met ADMIN_KEY)
+      if (pathname.startsWith('/api/admin/feedback')) {
+        if (rateLimited('failedAdmin', { count: false })) return;
+        if (!isAdminAuthorized(req)) {
+          const provided = req.headers['x-admin-key'];
+          if (typeof provided === 'string' && provided) {
+            recordFailedAdmin();
+            sendJson(res, 401, { error: 'Onjuist wachtwoord.' });
+            return;
+          }
+          sendJson(res, 401, { error: 'Vul het wachtwoord in om feedback te beheren.' });
           return;
         }
 

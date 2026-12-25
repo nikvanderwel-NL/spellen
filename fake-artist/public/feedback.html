@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <title>Feedbackbeheer — Fake Artist</title>
+  <title>Feedbackbeheer — Spellen</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="stylesheet" href="/css/styles.css">
@@ -96,7 +96,52 @@
     }
     .fb-actions {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
+    }
+    .fb-done-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: auto;
+    }
+    .fb-done-check input {
+      width: 20px;
+      height: 20px;
+      accent-color: #15803d;
+      cursor: pointer;
+    }
+    .fb-card.verwerkt .fb-msg {
+      text-decoration: line-through;
+      text-decoration-color: rgba(0, 0, 0, 0.35);
+    }
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .login-card {
+      max-width: 380px;
+      margin: 40px auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 28px rgba(24, 28, 42, 0.08);
+    }
+    .header-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-buttons a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
   </style>
 </head>
@@ -105,25 +150,49 @@
     <div class="admin-header">
       <div>
         <h1 style="text-align:left; font-size:1.5rem; margin-bottom:4px;">Feedbackbeheer</h1>
-        <p class="muted" style="text-align:left; margin:0;">Alle feedback wordt bewaard in <code>feedback.json</code> in de datamap van de server.</p>
+        <p class="muted" style="text-align:left; margin:0;">Feedback van alle spellen. Kopieer berichten en vink ze af als ze verwerkt zijn.</p>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" id="btn-download-csv" class="btn-outline btn-sm">Download CSV (Excel)</button>
-        <a href="/fake-artist" class="btn-primary btn-sm" style="text-decoration:none; display:inline-flex; align-items:center;">Terug naar spel</a>
+      <div class="header-buttons">
+        <a href="/30-seconds" id="link-back" class="btn-primary btn-sm">Terug naar spel</a>
       </div>
     </div>
 
-    <div class="admin-toolbar">
-      <div class="filter-pills">
-        <button type="button" class="btn-outline btn-sm active" data-filter="">Alles (<span id="count-all">0</span>)</button>
-        <button type="button" class="btn-outline btn-sm" data-filter="nieuw">Nieuw (<span id="count-new">0</span>)</button>
-        <button type="button" class="btn-outline btn-sm" data-filter="verwerkt">Verwerkt (<span id="count-done">0</span>)</button>
+    <form id="login-form" class="login-card form-stack hidden" autocomplete="off">
+      <h2 style="margin:0 0 4px; font-size:1.15rem;">Inloggen</h2>
+      <div>
+        <label for="login-password" class="field-label">Wachtwoord</label>
+        <input type="password" id="login-password" maxlength="200" autocomplete="current-password" required>
       </div>
-      <button type="button" id="btn-refresh" class="btn-ghost btn-sm">Vernieuwen</button>
-    </div>
+      <div id="login-error" class="alert-box alert-error hidden"></div>
+      <button type="submit" id="btn-login" class="btn-primary">Openen</button>
+    </form>
 
-    <div id="admin-error" class="alert-box alert-error hidden"></div>
-    <div id="fb-list" class="fb-list"></div>
+    <div id="admin-main" class="hidden">
+      <div class="admin-toolbar">
+        <div class="filter-groups">
+          <div class="filter-pills" id="game-filters">
+            <button type="button" class="btn-outline btn-sm" data-game="">Alle spellen</button>
+            <button type="button" class="btn-outline btn-sm" data-game="30-seconds">30 Seconds (<span id="count-thirty">0</span>)</button>
+            <button type="button" class="btn-outline btn-sm" data-game="fake-artist">Fake Artist (<span id="count-fa">0</span>)</button>
+          </div>
+          <div class="filter-pills" id="status-filters">
+            <button type="button" class="btn-outline btn-sm active" data-filter="">Alles (<span id="count-all">0</span>)</button>
+            <button type="button" class="btn-outline btn-sm" data-filter="nieuw">Nieuw (<span id="count-new">0</span>)</button>
+            <button type="button" class="btn-outline btn-sm" data-filter="verwerkt">Verwerkt (<span id="count-done">0</span>)</button>
+          </div>
+        </div>
+        <div class="header-buttons">
+          <button type="button" id="btn-copy-all" class="btn-primary btn-sm">Alle zichtbare kopiëren</button>
+          <button type="button" id="btn-download-csv" class="btn-outline btn-sm">CSV (Excel)</button>
+          <button type="button" id="btn-refresh" class="btn-ghost btn-sm">Vernieuwen</button>
+          <button type="button" id="btn-logout" class="btn-ghost btn-sm">Uitloggen</button>
+        </div>
+      </div>
+
+      <div id="admin-error" class="alert-box alert-error hidden"></div>
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+      <div id="fb-list" class="fb-list"></div>
+    </div>
   </div>
 
   <script src="/js/feedback-admin.js"></script>

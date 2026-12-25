@@ -342,12 +342,12 @@ test('Beveiliging: beheerderssleutel, rate limits, security-headers en CSV-injec
     assert.ok(!(await home.text()).includes('href="/feedback"'), 'Geen beheerlink meer in de footer');
 
     // Zonder of met verkeerde sleutel geen toegang; sleutel in de URL telt niet mee
-    assert.equal((await jsonReq(baseUrl, '/api/admin/feedback')).status, 403);
+    assert.equal((await jsonReq(baseUrl, '/api/admin/feedback')).status, 401);
     assert.equal(
       (await jsonReq(baseUrl, '/api/admin/feedback', { headers: { 'X-Admin-Key': 'fout' } })).status,
-      403
+      401
     );
-    assert.equal((await jsonReq(baseUrl, '/api/admin/feedback?key=geheime-sleutel-123')).status, 403);
+    assert.equal((await jsonReq(baseUrl, '/api/admin/feedback?key=geheime-sleutel-123')).status, 401);
     const ok = await jsonReq(baseUrl, '/api/admin/feedback', {
       headers: { 'X-Admin-Key': 'geheime-sleutel-123' }
     });
@@ -370,6 +370,61 @@ test('Beveiliging: beheerderssleutel, rate limits, security-headers en CSV-injec
     // Spelersinvoer die met = begint wordt in de CSV onschadelijk gemaakt
     feedbackStore.addFeedback({ type: 'bug', message: '=HYPERLINK("http://evil")' });
     assert.ok(feedbackStore.toCsv().includes(`"'=HYPERLINK(""http://evil"")"`));
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Feedbackbeheer met wachtwoord: inloggen, toegang en afremmen van raden', async () => {
+  const tmpDir = makeTempDir();
+  const { server, feedbackStore } = createAppServer({
+    dataDir: tmpDir,
+    disconnectGraceMs: 50,
+    adminKey: '',
+    feedbackPassword: 'test-wachtwoord',
+    allowLocalAdmin: false,
+    rateLimits: { failedAdmin: { limit: 3, windowMs: 60000 } }
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    // De pagina zelf bevat geen gegevens en is dus zonder wachtwoord te openen
+    const page = await fetch(`${baseUrl}/feedback`);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /id="login-form"/);
+
+    const id = feedbackStore.addFeedback({ type: 'woord', message: 'Kaart klopt niet', game: '30-seconds' }).item.id;
+    const auth = { 'X-Admin-Key': 'test-wachtwoord' };
+
+    assert.equal(
+      (await jsonReq(baseUrl, '/api/admin/login', { method: 'POST', body: { password: 'test-wachtwoord' } })).status,
+      200
+    );
+    const list = await jsonReq(baseUrl, '/api/admin/feedback', { headers: auth });
+    assert.equal(list.status, 200);
+    assert.equal(list.data.items[0].game, '30-seconds');
+    const patch = await jsonReq(baseUrl, `/api/admin/feedback/${id}`, {
+      method: 'PATCH',
+      headers: auth,
+      body: { status: 'verwerkt' }
+    });
+    assert.equal(patch.data.item.status, 'verwerkt');
+
+    // Lege ADMIN_KEY mag nooit als geldig wachtwoord tellen
+    assert.equal((await jsonReq(baseUrl, '/api/admin/login', { method: 'POST', body: { password: '' } })).status, 401);
+    assert.equal((await jsonReq(baseUrl, '/api/admin/login', { method: 'POST', body: { password: 'fout' } })).status, 401);
+    assert.equal(
+      (await jsonReq(baseUrl, '/api/admin/feedback', { headers: { 'X-Admin-Key': 'ook-fout' } })).status,
+      401
+    );
+    // Na de limiet wordt ook het juiste wachtwoord tijdelijk geweigerd
+    assert.equal(
+      (await jsonReq(baseUrl, '/api/admin/login', { method: 'POST', body: { password: 'test-wachtwoord' } })).status,
+      429
+    );
+    assert.equal((await jsonReq(baseUrl, '/api/admin/feedback', { headers: auth })).status, 429);
   } finally {
     await new Promise((resolve) => server.close(resolve));
     fs.rmSync(tmpDir, { recursive: true, force: true });

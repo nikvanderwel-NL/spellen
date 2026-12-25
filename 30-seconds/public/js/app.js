@@ -958,7 +958,7 @@
   });
   $('btn-close-feedback').addEventListener('click', () => closeModal('modal-feedback'));
   $('btn-cancel-feedback').addEventListener('click', () => closeModal('modal-feedback'));
-  for (const id of ['modal-rules', 'modal-feedback']) {
+  for (const id of ['modal-rules', 'modal-feedback', 'modal-admin']) {
     $(id).addEventListener('click', (ev) => {
       if (ev.target === $(id)) closeModal(id);
     });
@@ -977,6 +977,46 @@
       if (!ok) return setError('fb-error', data.error || 'Versturen mislukt.');
       $('fb-message').value = '';
       show('fb-success', true);
+    });
+  });
+
+  // Feedbackbeheer: wachtwoord controleren en doorsturen naar de gedeelde beheerpagina
+  const ADMIN_KEY_STORAGE = 'fa_admin_key';
+  $('btn-open-admin').addEventListener('click', () => {
+    setError('admin-error', null);
+    $('admin-password').value = '';
+    openModal('modal-admin');
+    $('admin-password').focus();
+  });
+  $('btn-close-admin').addEventListener('click', () => closeModal('modal-admin'));
+  $('btn-cancel-admin').addEventListener('click', () => closeModal('modal-admin'));
+  $('form-admin').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    guarded(async () => {
+      setError('admin-error', null);
+      const password = $('admin-password').value.trim();
+      if (!password) return setError('admin-error', 'Vul het wachtwoord in.');
+      let res;
+      try {
+        res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+      } catch (_) {
+        return setError('admin-error', 'Geen verbinding met de server.');
+      }
+      if (!res.ok) {
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {}
+        return setError('admin-error', data.error || 'Onjuist wachtwoord.');
+      }
+      try {
+        sessionStorage.setItem(ADMIN_KEY_STORAGE, password);
+      } catch (_) {}
+      window.location.href = '/feedback?game=30-seconds';
     });
   });
 

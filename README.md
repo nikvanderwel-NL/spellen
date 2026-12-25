@@ -16,10 +16,12 @@ Je hebt alleen **Node.js** nodig. Dubbelklik op **`start.bat`** in deze map, of 
 
 ```powershell
 cd "C:\Git - Repo\spellen"
-node --watch server.js
+node --env-file-if-exists=.env --watch server.js
 ```
 
-Open daarna `http://localhost:3000`. Met telefoons op hetzelfde wifi gebruik je het adres dat in het venster staat (bijv. `http://192.168.1.xx:3000`) of scan je de QR-code in de wachtkamer van een spel. Feedback van beide spellen bekijk je op `http://localhost:3000/feedback`.
+Open daarna `http://localhost:3000`. Met telefoons op hetzelfde wifi gebruik je het adres dat in het venster staat (bijv. `http://192.168.1.xx:3000`) of scan je de QR-code in de wachtkamer van een spel.
+
+**Feedback beheren:** tik op het startscherm van 30 Seconds op *Feedback beheren* en vul het wachtwoord in, of open `/feedback`. Je ziet daar de feedback van beide spellen, kunt berichten kopiëren en afvinken als ze verwerkt zijn. Op deze pc zelf (`localhost`) is geen wachtwoord nodig. Het wachtwoord staat nooit in git: zet het lokaal in een bestand `.env` in deze map (`FEEDBACK_PASSWORD=...`; `.env` staat in `.gitignore`) en online als geheim in Cloud Run (zie hieronder).
 
 Andere poort: `$env:PORT=4000; node server.js`.
 
@@ -69,6 +71,9 @@ gcloud storage buckets create gs://PROJECT_ID-fake-artist-data --location=europe
 $key = -join ((48..57) + (65..90) + (97..122) | Get-Random -Count 40 | ForEach-Object { [char]$_ })
 $key | gcloud secrets create fake-artist-admin-key --data-file=-
 Write-Host "Bewaar deze sleutel veilig: $key"
+
+# Wachtwoord voor feedbackbeheer in de browser (vul je eigen wachtwoord in)
+Read-Host "Wachtwoord voor feedbackbeheer" | gcloud secrets create feedback-password --data-file=-
 ```
 
 Geef het standaard-serviceaccount van Cloud Run toegang tot de bucket en het geheim (zie de projectnummer met `gcloud projects describe PROJECT_ID --format="value(projectNumber)"`):
@@ -77,6 +82,7 @@ Geef het standaard-serviceaccount van Cloud Run toegang tot de bucket en het geh
 $sa = "PROJECTNUMMER-compute@developer.gserviceaccount.com"
 gcloud storage buckets add-iam-policy-binding gs://PROJECT_ID-fake-artist-data --member="serviceAccount:$sa" --role="roles/storage.objectAdmin"
 gcloud secrets add-iam-policy-binding fake-artist-admin-key --member="serviceAccount:$sa" --role="roles/secretmanager.secretAccessor"
+gcloud secrets add-iam-policy-binding feedback-password --member="serviceAccount:$sa" --role="roles/secretmanager.secretAccessor"
 ```
 
 ### Uitrollen
@@ -94,7 +100,7 @@ gcloud run deploy fake-artist `
   --cpu 1 --memory 512Mi `
   --add-volume name=data,type=cloud-storage,bucket=PROJECT_ID-fake-artist-data `
   --add-volume-mount volume=data,mount-path=/data `
-  --set-secrets ADMIN_KEY=fake-artist-admin-key:latest
+  --set-secrets ADMIN_KEY=fake-artist-admin-key:latest,FEEDBACK_PASSWORD=feedback-password:latest
 ```
 
 Daarna blijven die instellingen bewaard. Een nieuwe versie eerst veilig testen zonder dat spelers er last van hebben:
@@ -113,8 +119,7 @@ Terug naar een vorige versie: `gcloud run revisions list --service fake-artist -
 
 ## Beveiliging
 
-- **Beheerderssleutel:** de feedback-API vraagt in de cloud de header `X-Admin-Key` met de waarde van `ADMIN_KEY` (vergeleken in constante tijd). Lokaal op je eigen pc werkt beheer zonder sleutel; op Cloud Run is dat uitgeschakeld.
-  - *Let op:* de beheerpagina `/feedback` is in de cloud nog afgeschermd. De feedback staat veilig in de bucket (`feedback.json`) en is daar te downloaden.
+- **Feedbackbeheer:** de feedback-API vraagt de header `X-Admin-Key` met het wachtwoord (`FEEDBACK_PASSWORD`) of de lange `ADMIN_KEY` (vergeleken in constante tijd). De pagina `/feedback` zelf bevat geen gegevens en vraagt om het wachtwoord; de browser bewaart het alleen in `sessionStorage` van dat tabblad. Na 20 foute pogingen per 10 minuten wordt een IP tijdelijk geweigerd. Lokaal op je eigen pc werkt beheer zonder wachtwoord; op Cloud Run is dat uitgeschakeld.
 - **Rate limits per IP** (per spel): op kamers aanmaken, deelnemen, mislukte kamercodes (tegen raden), feedback en QR-codes. Spelers op hetzelfde wifi delen één publiek IP; de limieten zijn daarop ruim gekozen.
 - **Security-headers:** strikte Content-Security-Policy (geen inline scripts), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer` (kamercodes lekken niet via links) en HSTS achter HTTPS.
 - **Limieten:** 20 spelers per kamer, 64 KB per verzoek en 5000 feedbackberichten.
@@ -122,4 +127,4 @@ Terug naar een vorige versie: `gcloud run revisions list --service fake-artist -
 - **Geen persoonsgegevens in git:** mappen met de naam `data/` staan in `.gitignore`.
 - **Anti-cheat:** bij Fake Artist ontvangt de Fake Artist het geheime woord nooit; bij 30 Seconds krijgen de teamgenoten van de uitlegger de kaart pas na afloop van de beurt.
 
-Instelbare omgevingsvariabelen: `PORT`, `DATA_DIR`, `ROOMS_SNAPSHOT_PATH` (Fake Artist), `THIRTY_ROOMS_SNAPSHOT_PATH` (30 Seconds), `ADMIN_KEY`, `TRUST_PROXY` (`true` achter een eigen proxy) en `ALLOW_LOCAL_ADMIN` (`false` om lokaal beheer zonder sleutel uit te zetten).
+Instelbare omgevingsvariabelen: `PORT`, `DATA_DIR`, `ROOMS_SNAPSHOT_PATH` (Fake Artist), `THIRTY_ROOMS_SNAPSHOT_PATH` (30 Seconds), `ADMIN_KEY`, `FEEDBACK_PASSWORD` (wachtwoord voor feedbackbeheer), `TRUST_PROXY` (`true` achter een eigen proxy) en `ALLOW_LOCAL_ADMIN` (`false` om lokaal beheer zonder sleutel uit te zetten).
